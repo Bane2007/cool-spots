@@ -1,3 +1,7 @@
+// Arabic-Indic digits and number agreement for "clear passes"
+const arNum = (x) => String(x).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/\./g, "٫");
+const arPasses = (n) => (n == 1 ? "مرور صافٍ واحد" : n == 2 ? "مروران صافيان" : n % 100 >= 3 && n % 100 <= 10 ? `${arNum(n)} مرورات صافية` : `${arNum(n)} مروراً صافياً`);
+
 const TEXT = {
   en: {
     brand: "Cool Spots",
@@ -43,7 +47,7 @@ const TEXT = {
     replay_sum: (a, k) => `${a} of ${k} passes in summer 2025 were at or above 35 °C.`,
     hall_sent: "Your coral is on the hall screen.",
     hall_fail: "The hall screen did not get your coral. Try again.",
-    found: (b, a, kb, ka) => `Before the first unit came online, the water east of the outflow ran a median ${b} °C warmer than open water. With all four units online it runs ${a} °C warmer. In a typical summer pass, the area above 35 °C next to the plant grew from about ${kb} km² to about ${ka} km².`,
+    found: (b, a, kb, ka) => `Before the first unit came online, the water east of the outflow ran a median ${arNum(b)} °C warmer than open water. With all four units online it runs ${arNum(a)} °C warmer. In a typical summer pass, the area above 35 °C next to the plant grew from about ${arNum(kb)} km² to about ${arNum(ka)} km².`,
     unit: (n) => `Unit ${n}`
   },
   ar: {
@@ -72,7 +76,7 @@ const TEXT = {
     gulf: "الخليج العربي",
     land: "الظفرة",
     plant_label: "براكة",
-    note_year: (y, n, u) => `صيف ${y}، وسيط ${n} مرورات صافية. ${["لا وحدات عاملة بعد.", "وحدة واحدة عاملة.", "وحدتان عاملتان.", "ثلاث وحدات عاملة.", "الوحدات الأربع عاملة."][u]}`,
+    note_year: (y, n, u) => `صيف ${arNum(y)}، وسيط ${arPasses(n)}. ${["لا وحدات عاملة بعد.", "وحدة واحدة عاملة.", "وحدتان عاملتان.", "ثلاث وحدات عاملة.", "الوحدات الأربع عاملة."][u]}`,
     note_verdict: "حكم الزراعة من كل مرور صيفي صافٍ منذ مارس ٢٠٢٤.",
     key_cool: "ألوان حية: يبقى تحت ٣٥ درجة",
     key_hot: "أبيض: ٣٥ درجة فما فوق",
@@ -85,13 +89,13 @@ const TEXT = {
     v_warm: "دافئة جداً لمرجانة جديدة.",
     v_land: "هذه يابسة. المس البحر.",
     v_none: "المرورات الصافية هنا قليلة للحكم.",
-    why: (p) => `منذ مارس ٢٠٢٤، بلغ البحر هنا ٣٥ درجة في ${p}٪ من المرورات الصيفية الصافية.`,
+    why: (p) => `منذ مارس ٢٠٢٤، بلغ البحر هنا ٣٥ درجة في ${arNum(p)}٪ من المرورات الصيفية الصافية.`,
     era_names: ["٢٠١٣ إلى ٢٠١٩", "٢٠٢٠ إلى ٢٠٢٣", "منذ ٢٠٢٤"],
-    replay_sum: (a, k) => `${a} من ${k} مرورات في صيف ٢٠٢٥ كانت عند ٣٥ درجة أو أعلى.`,
+    replay_sum: (a, k) => `${arNum(a)} من ${arPasses(k)} في صيف ٢٠٢٥ كانت عند ٣٥ درجة أو أعلى.`,
     hall_sent: "مرجانتك على شاشة القاعة.",
     hall_fail: "لم تصل مرجانتك إلى شاشة القاعة. حاول مرة أخرى.",
-    found: (b, a, kb, ka) => `قبل تشغيل الوحدة الأولى، كان الماء شرق المخرج أدفأ من المياه المفتوحة بوسيط ${b} درجة. ومع تشغيل الوحدات الأربع صار أدفأ بـ ${a} درجة. وفي مرور صيفي نموذجي، اتسعت المساحة فوق ٣٥ درجة قرب المحطة من نحو ${kb} كم² إلى نحو ${ka} كم².`,
-    unit: (n) => `الوحدة ${n}`
+    found: (b, a, kb, ka) => `قبل تشغيل الوحدة الأولى، كان الماء شرق المخرج أدفأ من المياه المفتوحة بوسيط ${arNum(b)} درجة. ومع تشغيل الوحدات الأربع صار أدفأ بـ ${arNum(a)} درجة. وفي مرور صيفي نموذجي، اتسعت المساحة فوق ٣٥ درجة قرب المحطة من نحو ${arNum(kb)} كم² إلى نحو ${arNum(ka)} كم².`,
+    unit: (n) => `الوحدة ${arNum(n)}`
   }
 };
 
