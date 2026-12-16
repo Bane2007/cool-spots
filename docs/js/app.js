@@ -123,7 +123,7 @@ async function main() {
   function ticks() {
     $("ticks").replaceChildren(...years.map((s, i) => {
       const li = document.createElement("li");
-      li.textContent = `’${String(s.year).slice(2)}`;
+      li.dir = 'ltr'; li.textContent = `’${String(s.year).slice(2)}`;
       if (i > 0 && s.units > years[i - 1].units) li.classList.add("unit");
       if (i === year && mode === "heat") li.classList.add("on");
       return li;

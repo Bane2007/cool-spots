@@ -212,3 +212,6 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Arabic has no true italic; browsers fake a slant */
+[dir="rtl"] *, [dir="rtl"] svg text { font-style: normal !important; }
