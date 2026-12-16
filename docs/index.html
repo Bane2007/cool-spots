@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cool Spots · where new corals can live on the Barakah coast</title>
+<meta name="description" content="Thirteen summers of satellite heat along the Barakah coast, read cell by cell, so Abu Dhabi's 500,000 new corals go where the water stays under 35 °C.">
+<meta name="theme-color" content="#BFD9DC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./" data-t="brand">Cool Spots</a>
+  <nav>
+    <a href="#plant" data-t="nav_plant">Plant a coral</a>
+    <a href="evidence.html" data-t="nav_evidence">Evidence</a>
+    <button class="lang" type="button" data-lang-toggle>العربية</button>
+  </nav>
+</header>
+
+<main>
+  <section class="lead">
+    <h1 data-t="h1">Where will 500,000 new corals live?</h1>
+    <p class="intro" data-t="intro">Abu Dhabi is growing half a million corals along the Barakah coast. Gulf corals bleach when the sea stays above 35 °C. We read thirteen summers of satellite heat, cell by cell, to show where the water stays cool enough.</p>
+  </section>
+
+  <section class="chart" aria-label="Map of summer sea temperature on the Barakah coast">
+    <div class="sheet">
+      <canvas id="map" width="814" height="554" role="img" aria-label="Summer surface temperature of the sea along the Barakah coast"></canvas>
+    </div>
+    <p class="sheet-note" id="sheet-note"></p>
+    <div class="years">
+      <button class="play" type="button" id="play" data-t="play">Play 2013 to 2026</button>
+      <input type="range" id="year" min="0" max="13" step="1" value="0" aria-label="Summer">
+      <ol class="ticks" id="ticks"></ol>
+    </div>
+    <div class="modes" role="radiogroup" aria-label="Map layer">
+      <button type="button" role="radio" aria-checked="true" data-mode="heat" data-t="mode_heat">Summer heat by year</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="verdict" data-t="mode_verdict">Where to plant now</button>
+    </div>
+    <div class="key" id="key"></div>
+  </section>
+
+  <section class="plant" id="plant">
+    <h2 data-t="plant_h">Plant a coral</h2>
+    <p data-t="plant_p">Tap the sea on the map. We will tell you how your coral would have done, using every clear satellite pass over that spot.</p>
+    <div class="result" id="result" hidden>
+      <p class="verdict" id="verdict"></p>
+      <p class="why" id="why"></p>
+      <div class="eras" id="eras"></div>
+      <figure class="replay">
+        <figcaption data-t="replay_cap">Summer 2025 at your spot, pass by pass</figcaption>
+        <svg id="replay" viewBox="0 0 320 120" role="img"></svg>
+      </figure>
+      <p class="coords" id="coords"></p>
+    </div>
+    <p class="hall-status" id="hall-status" hidden></p>
+  </section>
+
+  <section class="found">
+    <h2 data-t="found_h">What thirteen summers show</h2>
+    <p id="found-p"></p>
+    <figure>
+      <svg id="steps" viewBox="0 0 640 260" role="img" aria-label="Warm-water excess near Barakah by satellite pass, 2013 to 2026"></svg>
+      <figcaption data-t="steps_cap">Each dot is one clear Landsat pass. Height is how much warmer the water east of the cooling-water outflow is than open water 15 km west. Lines mark each unit joining the grid.</figcaption>
+    </figure>
+    <p><a href="evidence.html" data-t="see_evidence">See the claims we fixed before testing, and how they came out</a></p>
+  </section>
+
+  <section class="who">
+    <h2 data-t="who_h">Who it is for</h2>
+    <p data-t="who_p">The team planting the EAD and ENEC coral programme around Barakah: nursery and outplant sites, chosen with a map of where the sea stays under the bleaching line. It also works for anyone siting reefs, nurseries or fish farms on this coast.</p>
+    <h2 data-t="how_h">How it works</h2>
+    <p data-t="how_p">Landsat 8 and 9 measure sea surface temperature every 8 days at 100 m. We keep the clear passes, mask cloud and land with each scene's own quality band, and count, for every 100 m cell, how often the summer sea reached 35 °C. Everything is free public data, rebuilt by one script.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-t="foot_data">Landsat Collection 2 surface temperature, courtesy of the U.S. Geological Survey, via Microsoft Planetary Computer.</p>
+  <p data-t="foot_team">Built by team Bueno for Tatweer Hackathon Edition 2, Track 1: Environment.</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/relay.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

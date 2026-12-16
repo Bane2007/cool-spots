@@ -1,0 +1,9 @@
+.doc { max-width: 46rem; margin: 0 auto; display: block; }
+.table-wrap { overflow-x: auto; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 0.95rem; background: var(--bleach); border: 1.5px solid var(--ink); }
+.doc th, .doc td { text-align: start; vertical-align: top; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--rule); }
+.doc th { font-weight: 700; }
+.doc .small { font-size: 0.88rem; color: var(--ink-soft); }
+.doc figure { margin: 1rem 0; }
+.method li { margin-bottom: 0.45rem; }
+code { font-size: 0.9em; background: var(--bleach); padding: 0.1rem 0.3rem; }

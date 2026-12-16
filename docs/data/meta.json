@@ -1,0 +1,140 @@
+{
+ "bbox": [
+  52.05,
+  23.85,
+  52.45,
+  24.1
+ ],
+ "rows": 277,
+ "cols": 407,
+ "line_c": 35.0,
+ "min_scenes": 5,
+ "eras": [
+  "2013-2019",
+  "2020-2023",
+  "2024-2026"
+ ],
+ "verdicts": {
+  "2013-2019": {
+   "scenes": 50,
+   "cells": 48275,
+   "cool": 19743,
+   "borderline": 26513,
+   "warm": 2019
+  },
+  "2020-2023": {
+   "scenes": 40,
+   "cells": 48272,
+   "cool": 484,
+   "borderline": 44439,
+   "warm": 3349
+  },
+  "2024-2026": {
+   "scenes": 40,
+   "cells": 48445,
+   "cool": 5654,
+   "borderline": 37772,
+   "warm": 5019
+  }
+ },
+ "summers": [
+  {
+   "year": 2013,
+   "scenes": 6,
+   "units": 0
+  },
+  {
+   "year": 2014,
+   "scenes": 7,
+   "units": 0
+  },
+  {
+   "year": 2015,
+   "scenes": 8,
+   "units": 0
+  },
+  {
+   "year": 2016,
+   "scenes": 8,
+   "units": 0
+  },
+  {
+   "year": 2017,
+   "scenes": 8,
+   "units": 0
+  },
+  {
+   "year": 2018,
+   "scenes": 6,
+   "units": 0
+  },
+  {
+   "year": 2019,
+   "scenes": 7,
+   "units": 0
+  },
+  {
+   "year": 2020,
+   "scenes": 8,
+   "units": 1
+  },
+  {
+   "year": 2021,
+   "scenes": 8,
+   "units": 2
+  },
+  {
+   "year": 2022,
+   "scenes": 9,
+   "units": 2
+  },
+  {
+   "year": 2023,
+   "scenes": 15,
+   "units": 3
+  },
+  {
+   "year": 2024,
+   "scenes": 13,
+   "units": 4
+  },
+  {
+   "year": 2025,
+   "scenes": 13,
+   "units": 4
+  },
+  {
+   "year": 2026,
+   "scenes": 14,
+   "units": 4
+  }
+ ],
+ "replay2025": [
+  "2025-06-07",
+  "2025-06-15",
+  "2025-06-23",
+  "2025-07-01",
+  "2025-07-09",
+  "2025-07-17",
+  "2025-07-25",
+  "2025-08-02",
+  "2025-08-10",
+  "2025-09-03",
+  "2025-09-11",
+  "2025-09-19",
+  "2025-09-27"
+ ],
+ "unit_dates": [
+  "2020-08-19",
+  "2021-09-14",
+  "2022-10-08",
+  "2024-03-23"
+ ],
+ "temp_encoding": "uint8 = (T - 25) x 10, 255 = no data",
+ "share_encoding": "uint8 percent, 255 = no data",
+ "plant": {
+  "lon": 52.2566,
+  "lat": 23.9655
+ },
+ "source": "Landsat Collection 2 Level-2 surface temperature, courtesy of the U.S. Geological Survey, via Microsoft Planetary Computer"
+}

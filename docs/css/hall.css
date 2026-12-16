@@ -1,0 +1,17 @@
+body.hall { height: 100vh; overflow: hidden; }
+.board { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(18rem, 1fr); height: 100vh; }
+.board-map { background: var(--sea); display: flex; align-items: center; justify-content: center; border-inline-end: 2px solid var(--ink); }
+.board-map canvas { width: 100%; height: auto; max-height: 100vh; object-fit: contain; image-rendering: pixelated; }
+.board-side { padding: 2.2rem 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.board-side h1 { font-size: 2.4rem; margin: 0; }
+.board-side p { margin: 0; font-size: 1.2rem; }
+.qr { width: min(15rem, 100%); background: #fff; padding: 0.8rem; border: 2px solid var(--ink); }
+.qr svg { display: block; width: 100%; height: auto; }
+.tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.4rem 0 0; }
+.tally div { border: 2px solid var(--ink); padding: 0.6rem; text-align: center; }
+.tally .cool { background: var(--coral); color: #fff; }
+.tally .borderline { background: var(--coral-pale); }
+.tally .warm { background: #fff; }
+.tally dt { font-size: 1rem; }
+.tally dd { margin: 0; font: 600 2.6rem/1.1 var(--serif); }
+.board-side .lang { align-self: flex-start; margin-top: auto; }
