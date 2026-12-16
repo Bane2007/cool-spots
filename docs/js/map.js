@@ -89,7 +89,7 @@ function createMap(canvas, data) {
 
   function label(text, lon, lat, size, italic) {
     const [x, y] = toCanvas(lon, lat);
-    ctx.font = `${italic ? "italic " : ""}600 ${size}px "Source Serif 4", Georgia, serif`;
+    ctx.font = `${italic && LANG !== "ar" ? "italic " : ""}600 ${size}px "Source Serif 4", Georgia, serif`;
     ctx.fillStyle = PALETTE.ink;
     ctx.textAlign = "center";
     ctx.fillText(text, x, y);
@@ -100,7 +100,7 @@ function createMap(canvas, data) {
     ctx.drawImage(base, 0, rowMin, cols, viewRows, 0, 0, canvas.width, canvas.height);
     const unit = canvas.width / 814;
     label(t("gulf"), 52.17, 24.075, 22 * unit, true);
-    ctx.font = `italic 600 ${20 * unit}px "Source Serif 4", Georgia, serif`;
+    ctx.font = `${LANG !== "ar" ? "italic " : ""}600 ${20 * unit}px "Source Serif 4", Georgia, serif`;
     ctx.fillStyle = PALETTE.ink;
     ctx.textAlign = "center";
     ctx.fillText(t("land"), canvas.width * 0.86, canvas.height - 12 * unit);

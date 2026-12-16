@@ -7,3 +7,14 @@
 .doc figure { margin: 1rem 0; }
 .method li { margin-bottom: 0.45rem; }
 code { font-size: 0.9em; background: var(--bleach); padding: 0.1rem 0.3rem; }
+
+/* Phones: the 3-column claims table squeezes each cell to 1-3 words a line; stack each claim as a card */
+@media (max-width: 600px) {
+  #claims thead { display: none; }
+  #claims, #claims tbody, #claims tr, #claims td { display: block; width: 100%; box-sizing: border-box; }
+  #claims tr { border-bottom: 1.5px solid var(--ink); padding: 0.35rem 0; }
+  #claims td { border-bottom: 0; padding: 0.3rem 0.8rem; }
+  #claims td:first-child { font-weight: 700; }
+  #claims td:nth-child(2)::before { content: "We are wrong if: "; font-weight: 700; color: var(--ink-soft); }
+  #claims td:nth-child(3)::before { content: "Result: "; font-weight: 700; color: var(--ink-soft); }
+}
