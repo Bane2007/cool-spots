@@ -77,6 +77,13 @@ Fixed in [pipeline/RULES.md](pipeline/RULES.md) on 16 Dec 2026, before the blind
 - **Back to 2013 and forward forever:** Landsat 8 and 9 add a pass every 8 days.
 - **Next layers:** Allen Coral Atlas habitat, depth, and the programme's own nursery sites on the same map.
 
+## Limits
+
+- **Surface, not reef depth.** The satellite reads the top of the sea. Corals a few metres down can be cooler.
+- **The shoreline is less certain.** 456 cells (about 4.6 km²) were at 35 °C or more on at least 90% of summer passes in 2013-2019, before any unit ran. 449 of them are within about 300 m of land or masked cells, and half had 4 or fewer clear passes out of 13 in summer 2025. Very shallow water and wet sand in the same pixel can both cause this.
+- **Too warm does not mean the plant did it.** Of the 5,019 cells marked too warm since 2024, 1,796 were already too warm in 2013-2019.
+- **A verdict is not a survival forecast.** It counts how often the surface reached 35 °C, not how long it stayed there.
+
 ## What already exists
 
 We learned the Landsat thermal-mapping technique for this coast from Khalifa University researchers (Gafoor, Al Shehhi and colleagues, [SPIE 13264, 2024](https://khazna.ku.ac.ae/en/publications/high-resolution-monitoring-and-modelling-of-thermal-plumes-from-n/)). NOAA Coral Reef Watch publishes bleaching heat alerts at 5 km for whole regions. Cool Spots adds what a planting team needs on this coast: a reactor-by-reactor check, a verdict for every 100 m cell, and a tool they can use on a phone at sea.

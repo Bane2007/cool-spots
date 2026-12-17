@@ -33,13 +33,15 @@ function listenPlantings(code, onPlanting) {
       return;
     }
   }
-  fetch(RELAY_BASE + code + "/json?poll=1&since=12h")
+  const catchUp = () => fetch(RELAY_BASE + code + "/json?poll=1&since=12h")
     .then((r) => r.text())
     .then((text) => text.trim().split("\n").filter(Boolean).forEach((line) => {
       try { take(JSON.parse(line)); } catch (error) { return; }
     }))
     .catch(() => {});
   const source = new EventSource(RELAY_BASE + code + "/sse");
+  // Runs on every reconnect too, so corals planted while the hall screen was offline still count.
+  source.addEventListener("open", catchUp);
   source.addEventListener("message", (event) => {
     try { take(JSON.parse(event.data)); } catch (error) { return; }
   });
