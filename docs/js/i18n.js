@@ -47,7 +47,7 @@ const TEXT = {
     replay_sum: (a, k) => `${a} of ${k} passes in summer 2025 were at or above 35 °C.`,
     hall_sent: "Your coral is on the hall screen.",
     hall_fail: "The hall screen did not get your coral. Try again.",
-    found: (b, a, kb, ka) => `Before the first unit came online, the water east of the outflow ran a median ${arNum(b)} °C warmer than open water. With all four units online it runs ${arNum(a)} °C warmer. In a typical summer pass, the area above 35 °C next to the plant grew from about ${arNum(kb)} km² to about ${arNum(ka)} km².`,
+    found: (b, a, kb, ka) => `Before the first unit came online, the water east of the outflow ran a median ${b} °C warmer than open water. With all four units online it runs ${a} °C warmer. In a typical summer pass, the area above 35 °C next to the plant grew from about ${kb} km² to about ${ka} km².`,
     unit: (n) => `Unit ${n}`
   },
   ar: {
