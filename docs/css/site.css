@@ -169,6 +169,7 @@ h2 {
 .era .fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--ink); }
 .replay { margin: 0; }
 .replay figcaption { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.2rem; }
+#replay, #steps { direction: ltr; }
 #replay { width: 100%; max-width: 26rem; height: auto; }
 .coords { font-size: 0.85rem; color: var(--ink-soft); margin: 0.4rem 0 0; }
 .hall-status { font-size: 0.95rem; color: var(--coral-deep); }
@@ -215,3 +216,25 @@ h2 {
 
 /* Arabic has no true italic; browsers fake a slant */
 [dir="rtl"] *, [dir="rtl"] svg text { font-style: normal !important; }
+
+.sites { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.sites button {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr;
+  gap: 0 0.7rem;
+  width: 100%;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.sites button:hover span { text-decoration: underline; }
+.sites b { grid-row: span 2; align-self: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--ink); color: var(--bleach); display: grid; place-items: center; }
+.sites span { justify-self: start; }
+.sites small { color: var(--ink-soft); font-size: 0.9rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 1rem; }
+.foot .foot-links { margin-bottom: 0.8rem; }

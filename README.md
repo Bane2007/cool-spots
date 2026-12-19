@@ -17,7 +17,7 @@ Everything on the map is measured from Landsat 8 and 9 surface temperature. Noth
 
 - **New project for this track.** Our Milestone 3 entry on 15 December was Slow for Dugongs. We moved to Cool Spots on 16 December, and everything in this repository was built since then.
 - **17 December:** Arabic and phone layout fixes, and updates now reach returning visitors.
-- **19 December:** hall mode moved to new message servers after ntfy.sh [stopped accepting messages from other websites](https://docs.ntfy.sh/publish/#publishing-from-a-website). Demo video and JUDGES.md added.
+- **19 December:** hall mode moved to new message servers after ntfy.sh [stopped accepting messages from other websites](https://docs.ntfy.sh/publish/#publishing-from-a-website). Site finder, demo video and JUDGES.md added.
 
 ## Results at a glance
 
@@ -49,7 +49,8 @@ So the first question for every nursery and outplant site is simple: does the se
 1. **Summer heat by year.** Press play: summers 2013 to 2026, each the median of that year's clear passes, on one fixed colour scale. Living coral colours mean the sea stayed under 35 °C. White means it reached the bleaching line.
 2. **Where to plant now.** Every 100 m cell gets a verdict from all clear summer passes since March 2024: a good spot (under 15% of passes at 35 °C), risky (15 to 40%) or too warm (40% or more).
 3. **Plant a coral.** Tap any spot. You see its verdict, how it changed across three eras, and summer 2025 replayed pass by pass against the 35 °C line.
-4. **Hall mode.** A big screen shows a QR code. Everyone in the room plants a coral from their phone, and the screen counts how many made it.
+4. **Show the 5 coolest sites.** One press marks five places about 1 km across where every cell is a good spot, at least 3 km apart, with coordinates. The planting team can download every good cell as a CSV file.
+5. **Hall mode.** A big screen shows a QR code. Everyone in the room plants a coral from their phone, and the screen counts how many made it.
 
 **Try it in 2 minutes:** open the link, press *Play 2013 to 2026*, switch to *Where to plant now*, then tap the sea near the plant and then far offshore.
 

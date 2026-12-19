@@ -65,7 +65,7 @@ function showResult(data, index) {
   const { above, valid } = drawReplay($("replay"), data, index);
   document.querySelector(".replay").hidden = valid === 0;
   const [lon, lat] = lonLatOf(data, index);
-  $("coords").textContent = `${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E. ${valid ? t("replay_sum", fmt(above, 0), fmt(valid, 0)) : ""}`;
+  $("coords").textContent = `\u2066${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E\u2069. ${valid ? t("replay_sum", fmt(above, 0), fmt(valid, 0)) : ""}`;
   return v;
 }
 
@@ -145,7 +145,10 @@ async function main() {
     renderKey(mode);
   }
 
+  // The opening time-lapse must not take the map back from someone who has already used it.
+  let intro = null;
   function stop() {
+    clearTimeout(intro);
     clearInterval(timer);
     timer = null;
     $("play").setAttribute("aria-pressed", "false");
@@ -169,13 +172,50 @@ async function main() {
 
   $("play").addEventListener("click", play);
   slider.addEventListener("input", () => { stop(); year = Number(slider.value); render(); });
-  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => showMode(b.dataset.mode)));
+  function showMode(next) {
     stop();
-    mode = b.dataset.mode;
-    document.querySelectorAll("[data-mode]").forEach((o) => o.setAttribute("aria-checked", String(o === b)));
+    mode = next;
+    document.querySelectorAll("[data-mode]").forEach((o) => o.setAttribute("aria-checked", String(o.dataset.mode === next)));
     render();
-  }));
+  }
+  let sites = [];
+  function listSites() {
+    $("sites-list").replaceChildren(...sites.map((s, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      const [lon, lat] = lonLatOf(data, s.index);
+      const n = document.createElement("b");
+      n.textContent = t("num", i + 1);
+      const where = document.createElement("span");
+      where.dir = "ltr";
+      where.textContent = `${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E`;
+      const how = document.createElement("small");
+      how.textContent = t("site_line", s.share.toFixed(0));
+      b.append(n, where, how);
+      b.addEventListener("click", () => {
+        showResult(data, s.index);
+        map.mark(s.index);
+        $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      li.append(b);
+      return li;
+    }));
+  }
+  $("sites-btn").addEventListener("click", () => {
+    if (!sites.length) {
+      sites = coolestSites(data);
+      $("sites-csv").href = URL.createObjectURL(new Blob([goodSpotsCsv(data)], { type: "text/csv" }));
+    }
+    showMode("verdict");
+    map.showSites(sites);
+    listSites();
+    $("sites").hidden = false;
+    if (window.innerWidth < 980) document.querySelector(".chart").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("map").addEventListener("click", async (event) => {
+    clearTimeout(intro);
     const index = map.pick(event);
     const v = showResult(data, index);
     map.mark(v || (index >= 0 && data.water[index]) ? index : -1);
@@ -193,12 +233,13 @@ async function main() {
     drawSteps($("steps"), data);
     $("found-p").textContent = foundText(data);
     $("result").hidden = true;
+    listSites();
   });
 
   drawSteps($("steps"), data);
   $("found-p").textContent = foundText(data);
   render();
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !hall) setTimeout(play, 600);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !hall) intro = setTimeout(play, 600);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
