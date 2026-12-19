@@ -238,3 +238,5 @@ h2 {
 .sites small { color: var(--ink-soft); font-size: 0.9rem; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 1rem; }
 .foot .foot-links { margin-bottom: 0.8rem; }
+
+.howto { margin: 0.9rem 0 0; padding-inline-start: 0.8rem; border-inline-start: 4px solid var(--coral); }

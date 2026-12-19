@@ -17,7 +17,7 @@ Everything on the map is measured from Landsat 8 and 9 surface temperature. Noth
 
 - **New project for this track.** Our Milestone 3 entry on 15 December was Slow for Dugongs. We moved to Cool Spots on 16 December, and everything in this repository was built since then.
 - **17 December:** Arabic and phone layout fixes, and updates now reach returning visitors.
-- **19 December:** hall mode moved to new message servers after ntfy.sh [stopped accepting messages from other websites](https://docs.ntfy.sh/publish/#publishing-from-a-website). Site finder, demo video and JUDGES.md added.
+- **19 December:** hall mode moved to new message servers after ntfy.sh [stopped accepting messages from other websites](https://docs.ntfy.sh/publish/#publishing-from-a-website). Site finder, demo video and JUDGES.md added. Five people outside the team tried the site, and a "How to use it" line was added because some were lost at first.
 
 ## Results at a glance
 

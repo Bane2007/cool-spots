@@ -61,6 +61,6 @@ The thermal-mapping technique is not ours. We learned it from Khalifa University
 
 ## What we have not proved
 
-- Nobody outside the team has been recorded using it.
+- Five people outside the team tried it on 19 Dec, informally. Some were lost at first, so we added a "How to use it" line the same evening ([EVIDENCE.md](EVIDENCE.md#people-who-tried-it)). No marine expert has tested it.
 - We have no partner. We claim no link with EAD, ENEC or Khalifa University.
 - The satellite reads the surface. Water at reef depth can be cooler.

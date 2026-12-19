@@ -1,5 +1,5 @@
 // Raise this number with every change to the site, or returning visitors keep the old version.
-const CACHE = "coolspots-v3";
+const CACHE = "coolspots-v4";
 const SHELL = [
   "./", "index.html", "hall.html", "evidence.html", "css/site.css", "manifest.webmanifest", "icons/icon.svg",
   "js/i18n.js", "js/data.js", "js/map.js", "js/relay.js", "js/charts.js", "js/app.js", "js/app-evidence.js", "js/hall.js", "css/hall.css", "css/evidence.css", "js/vendor/qrcode.js",

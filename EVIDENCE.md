@@ -49,7 +49,12 @@ Chart: the evidence page draws every pass and the median for each period: https:
 
 ## People who tried it
 
-Not run by 19 Dec. The plan: 2-3 people who know the sea here (marine science students, divers or fishermen), each asked to "pick three spots to plant a coral nursery" on a phone, timed, with what they understood and what confused them. Results go in `records/` and in this table.
+**Informal test, 19 Dec 2026.** Five friends of a teammate, none of them on the team, tried the site on the evening of 19 Dec. Two of us were there, and this is what they reported. It was not timed, and they are not marine experts.
+
+- **What confused them:** some did not know how to start or where to get the information. After watching the demo video they understood it.
+- **What we changed the same evening:** a "How to use it" line and a link to the demo now sit at the top of the page, above the map.
+
+**Planned test with people who know the sea:** not run by 19 Dec. The plan: 2-3 people who know the sea here (marine science students, divers or fishermen), each asked to "pick three spots to plant a coral nursery" on a phone, timed, with what they understood and what confused them. Results go in `records/` and in this table.
 
 | Role | Task | Time | Picked good spots? | What they said | What we changed |
 |---|---|---|---|---|---|
