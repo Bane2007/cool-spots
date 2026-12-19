@@ -14,7 +14,7 @@ async function hallMain() {
   const data = await loadData();
   const map = createMap(document.getElementById("map"), data);
   map.showVerdict();
-  const code = new URLSearchParams(location.search).get("code") || newHallCode();
+  const code = new URLSearchParams(location.search).get("code") || await openHall();
   if (!new URLSearchParams(location.search).get("code")) history.replaceState(null, "", `?code=${code}`);
   const link = new URL(`index.html#hall=${code}`, location.href).href;
   const qr = qrcode(0, "M");

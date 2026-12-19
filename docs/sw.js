@@ -1,5 +1,5 @@
 // Raise this number with every change to the site, or returning visitors keep the old version.
-const CACHE = "coolspots-v2";
+const CACHE = "coolspots-v3";
 const SHELL = [
   "./", "index.html", "hall.html", "evidence.html", "css/site.css", "manifest.webmanifest", "icons/icon.svg",
   "js/i18n.js", "js/data.js", "js/map.js", "js/relay.js", "js/charts.js", "js/app.js", "js/app-evidence.js", "js/hall.js", "css/hall.css", "css/evidence.css", "js/vendor/qrcode.js",
@@ -16,7 +16,9 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.hostname === "ntfy.sh") return;
+  // Hall messages are live, so only our own files and the fonts may come from the cache.
+  const ours = url.origin === self.location.origin || /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
+  if (event.request.method !== "GET" || !ours) return;
   event.respondWith(
     caches.match(event.request).then((hit) => hit || fetch(event.request).then((reply) => {
       if (reply.ok || reply.type === "opaque") {
