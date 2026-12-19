@@ -71,3 +71,43 @@ function median(values) {
   const mid = v.length >> 1;
   return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
 }
+
+// The coolest places to look first: each site is a square of about 1.1 km where every cell is a good spot,
+// ranked by how rarely it reached 35 °C since March 2024, and at least about 3 km from the others.
+function coolestSites(data, count = 5) {
+  const { rows, cols } = data.meta;
+  const now = data.eras[data.eras.length - 1];
+  const half = 5, apart = 30;
+  const squares = [];
+  for (let r = half; r < rows - half; r++) {
+    for (let c = half; c < cols - half; c++) {
+      let sum = 0, good = true;
+      for (let y = r - half; good && y <= r + half; y++) {
+        for (let x = c - half; x <= c + half; x++) {
+          const i = y * cols + x;
+          if (!data.water[i] || verdictOf(now[i]) !== "cool") { good = false; break; }
+          sum += now[i];
+        }
+      }
+      if (good) squares.push({ index: r * cols + c, row: r, col: c, share: sum / (2 * half + 1) ** 2 });
+    }
+  }
+  squares.sort((a, b) => a.share - b.share || a.index - b.index);
+  const sites = [];
+  for (const s of squares) {
+    if (sites.every((o) => Math.hypot(o.row - s.row, o.col - s.col) >= apart)) sites.push(s);
+    if (sites.length === count) break;
+  }
+  return sites;
+}
+
+function goodSpotsCsv(data) {
+  const now = data.eras[data.eras.length - 1];
+  const lines = ["latitude,longitude,percent_of_clear_summer_passes_at_or_above_35C_since_March_2024"];
+  for (let i = 0; i < data.size; i++) {
+    if (!data.water[i] || verdictOf(now[i]) !== "cool") continue;
+    const [lon, lat] = lonLatOf(data, i);
+    lines.push(`${lat.toFixed(5)},${lon.toFixed(5)},${now[i]}`);
+  }
+  return lines.join("\n") + "\n";
+}

@@ -49,6 +49,12 @@
   <section class="plant" id="plant">
     <h2 data-t="plant_h">Plant a coral</h2>
     <p data-t="plant_p">Tap the sea on the map. We will tell you how your coral would have done, using every clear satellite pass over that spot.</p>
+    <p><button class="play" type="button" id="sites-btn" data-t="sites_btn" aria-controls="sites">Show the 5 coolest sites</button></p>
+    <div id="sites" hidden>
+      <ol class="sites" id="sites-list"></ol>
+      <p class="coords" data-t="sites_note"></p>
+      <p><a id="sites-csv" href="#" download="cool-spots-good-cells.csv" data-t="sites_csv">Download every good spot (CSV)</a></p>
+    </div>
     <div class="result" id="result" hidden>
       <p class="verdict" id="verdict"></p>
       <p class="why" id="why"></p>
@@ -81,6 +87,7 @@
 </main>
 
 <footer class="foot">
+  <p class="foot-links"><a href="hall.html" data-t="link_hall">Open the hall screen</a> <a href="media/demo.mp4" data-t="link_video">Watch the demo (33 seconds)</a></p>
   <p data-t="foot_data">Landsat Collection 2 surface temperature, courtesy of the U.S. Geological Survey, via Microsoft Planetary Computer.</p>
   <p data-t="foot_team">Built by team Bueno for Tatweer Hackathon Edition 2, Track 1: Environment.</p>
 </footer>

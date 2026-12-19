@@ -55,7 +55,7 @@ function createMap(canvas, data) {
   base.height = rows;
   const baseCtx = base.getContext("2d");
   const ctx = canvas.getContext("2d");
-  const state = { layer: null, plantings: [], picked: -1 };
+  const state = { layer: null, plantings: [], sites: [], picked: -1 };
 
   function paint(layer, colourOf) {
     const img = baseCtx.createImageData(cols, rows);
@@ -111,6 +111,7 @@ function createMap(canvas, data) {
     ctx.textAlign = "left";
     ctx.fillText(t("plant_label"), px + 9 * unit, py + 18 * unit);
     state.plantings.forEach((p) => coral(p.index, p.verdict, 5 * unit));
+    state.sites.forEach((s, i) => pin(s.index, t("num", i + 1), 13 * unit));
     if (state.picked >= 0) ring(state.picked, 10 * unit);
   }
 
@@ -129,6 +130,24 @@ function createMap(canvas, data) {
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = PALETTE.ink;
     ctx.stroke();
+  }
+
+  function pin(index, text, r) {
+    const [x, cy] = centre(index);
+    const y = Math.max(cy, r * 1.15);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = PALETTE.ink;
+    ctx.fill();
+    ctx.lineWidth = r / 7;
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.stroke();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 ${r * 1.35}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + r * 0.06);
+    ctx.textBaseline = "alphabetic";
   }
 
   function ring(index, r) {
@@ -157,6 +176,7 @@ function createMap(canvas, data) {
     showVerdict,
     pick,
     redraw: draw,
+    showSites(sites) { state.sites = sites; draw(); },
     mark(index) { state.picked = index; draw(); },
     addPlanting(index, verdict) { state.plantings.push({ index, verdict }); draw(); },
     clearPlantings() { state.plantings = []; draw(); }

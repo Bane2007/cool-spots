@@ -21,14 +21,14 @@ function drawSteps(svg, data) {
   const y = (v) => T + ((6 - v) / 8) * (H - T - B);
   for (let v = -2; v <= 6; v += 2) {
     svg.append(svgEl("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#D5E3E3", "stroke-width": 1 }));
-    svg.append(svgEl("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#46666B" }, `${v > 0 ? "+" : ""}${v}°`));
+    svg.append(svgEl("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#46666B" }, `\u200E${v > 0 ? "+" : ""}${v}°\u200E`));
   }
   for (let yr = 2014; yr <= 2026; yr += 2) {
     svg.append(svgEl("text", { x: x(`${yr}-07-01`), y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#46666B" }, String(yr)));
   }
   data.meta.unit_dates.forEach((d, i) => {
     svg.append(svgEl("line", { x1: x(d), x2: x(d), y1: T, y2: H - B, stroke: "#B8304A", "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
-    svg.append(svgEl("text", { x: x(d) + 4, y: T + 12, "font-size": 12, fill: "#B8304A", "font-weight": 700 }, t("unit", i + 1)));
+    svg.append(svgEl("text", { x: x(d) + 4, y: T + 12, "font-size": 12, fill: "#B8304A", "font-weight": 700, "text-anchor": "start", direction: "ltr" }, LANG === "ar" ? `و${fmt(i + 1, 0)}` : t("unit", i + 1)));
   });
   pts.forEach((r) => {
     svg.append(svgEl("circle", { cx: x(r.date), cy: y(Math.max(-2, Math.min(6, r.excess))), r: 3.2,

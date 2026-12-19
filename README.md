@@ -6,11 +6,18 @@ Tatweer Hackathon Edition 2, Track 1: Environment ("Protecting Al Dhafra's water
 
 **Try it:** https://echorover.github.io/cool-spots/ (phone or laptop, English and Arabic, works offline after the first visit)
 **Evidence:** [EVIDENCE.md](EVIDENCE.md) and [the evidence page](https://echorover.github.io/cool-spots/evidence.html)
+**For the judges:** [JUDGES.md](JUDGES.md) and a [33-second demo video](https://echorover.github.io/cool-spots/media/demo.mp4)
 **Claims fixed before testing:** [pipeline/RULES.md](pipeline/RULES.md), committed before the blind checks ran
 
 ![Summer 2025 on the Barakah coast: living coral colours where the sea stays under 35 °C, white where it reaches the bleaching line](notes/screens/map_2025.png)
 
 Everything on the map is measured from Landsat 8 and 9 surface temperature. Nothing is simulated.
+
+## Changes since Milestone 3
+
+- **New project for this track.** Our Milestone 3 entry on 15 December was Slow for Dugongs. We moved to Cool Spots on 16 December, and everything in this repository was built since then.
+- **17 December:** Arabic and phone layout fixes, and updates now reach returning visitors.
+- **19 December:** hall mode moved to new message servers after ntfy.sh [stopped accepting messages from other websites](https://docs.ntfy.sh/publish/#publishing-from-a-website). Site finder, demo video and JUDGES.md added.
 
 ## Results at a glance
 
@@ -42,7 +49,8 @@ So the first question for every nursery and outplant site is simple: does the se
 1. **Summer heat by year.** Press play: summers 2013 to 2026, each the median of that year's clear passes, on one fixed colour scale. Living coral colours mean the sea stayed under 35 °C. White means it reached the bleaching line.
 2. **Where to plant now.** Every 100 m cell gets a verdict from all clear summer passes since March 2024: a good spot (under 15% of passes at 35 °C), risky (15 to 40%) or too warm (40% or more).
 3. **Plant a coral.** Tap any spot. You see its verdict, how it changed across three eras, and summer 2025 replayed pass by pass against the 35 °C line.
-4. **Hall mode.** A big screen shows a QR code. Everyone in the room plants a coral from their phone, and the screen counts how many made it.
+4. **Show the 5 coolest sites.** One press marks five places about 1 km across where every cell is a good spot, at least 3 km apart, with coordinates. The planting team can download every good cell as a CSV file.
+5. **Hall mode.** A big screen shows a QR code. Everyone in the room plants a coral from their phone, and the screen counts how many made it.
 
 **Try it in 2 minutes:** open the link, press *Play 2013 to 2026*, switch to *Where to plant now*, then tap the sea near the plant and then far offshore.
 
@@ -69,7 +77,7 @@ Fixed in [pipeline/RULES.md](pipeline/RULES.md) on 16 Dec 2026, before the blind
 - **Cost:** AED 0 to run. Landsat data is free (USGS), read through Microsoft Planetary Computer. The site is static files on GitHub Pages.
 - **Who runs it:** one person reruns `pipeline/claims.py` and `pipeline/build_web.py` when new passes arrive (every 8 days with Landsat 8 and 9 together), or a scheduled job does it.
 - **Maintenance:** no servers, no accounts, no keys. The phone app keeps working at sea without signal.
-- **Hall mode** passes plantings through a small message relay (ntfy). Before demo day it moves to our own relay, so a full hall stays connected.
+- **Hall mode** passes plantings through the first of four public ntfy servers that works. A full hall on one Wi-Fi has not been tested.
 
 ## Scalability
 
