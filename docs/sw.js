@@ -18,7 +18,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   // Hall messages are live, so only our own files and the fonts may come from the cache.
   const ours = url.origin === self.location.origin || /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (event.request.method !== "GET" || !ours) return;
+  if (event.request.method !== "GET" || !ours || url.pathname.endsWith(".mp4")) return;
   event.respondWith(
     caches.match(event.request).then((hit) => hit || fetch(event.request).then((reply) => {
       if (reply.ok || reply.type === "opaque") {

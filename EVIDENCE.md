@@ -49,11 +49,11 @@ Chart: the evidence page draws every pass and the median for each period: https:
 
 ## People who tried it
 
-Planned for 17-19 Dec: 2-3 people who know the sea here (marine science students, divers or fishermen), each asked to "pick three spots to plant a coral nursery" on a phone, timed, with what they understood and what confused them. Results go in `records/` and in this table.
+Not run by 19 Dec. The plan: 2-3 people who know the sea here (marine science students, divers or fishermen), each asked to "pick three spots to plant a coral nursery" on a phone, timed, with what they understood and what confused them. Results go in `records/` and in this table.
 
 | Role | Task | Time | Picked good spots? | What they said | What we changed |
 |---|---|---|---|---|---|
-| Not run yet. Planned for 17-19 Dec. | | | | | |
+| Not run by 19 Dec. | | | | | |
 
 ## Outreach
 
